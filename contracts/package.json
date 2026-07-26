@@ -1,0 +1,17 @@
+{
+  "name": "conviction-market-contracts",
+  "version": "0.8.0",
+  "type": "module",
+  "description": "Conviction Market smart contracts and simulations",
+  "scripts": {
+    "sim": "forge-sim run",
+    "sim:conviction": "forge-sim run sim/scenarios/conviction-market.ts",
+    "sim:toy": "forge-sim run --toy",
+    "sim:doctor": "forge-sim doctor",
+    "test": "forge test",
+    "build": "forge build"
+  },
+  "dependencies": {
+    "@elata-biosciences/agentforge": "^0.1.0"
+  }
+}

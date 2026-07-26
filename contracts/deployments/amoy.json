@@ -1,0 +1,16 @@
+{
+  "network": "Polygon Amoy Testnet",
+  "chainId": 80002,
+  "deployedAt": "2025-12-31",
+  "contracts": {
+    "ConvictionMarket": "0xbe064E5EA132D80C9B35b19B85Bf5809BcCb740f",
+    "PolymarketAdapter": "0x1c749f296FCfcEA49434403FCcB400dd28c1eF9B"
+  },
+  "externalContracts": {
+    "USDC": "0x41E94Eb019C0762f9Bfcf9Fb1E58725BfB0e7582"
+  },
+  "deployer": "0x23A9D031CA00B116786E9b6F18D2a8Fef88be59E",
+  "feeCollector": "0x23A9D031CA00B116786E9b6F18D2a8Fef88be59E",
+  "disputeResolver": "0x23A9D031CA00B116786E9b6F18D2a8Fef88be59E",
+  "protocolFeeBps": 400
+}

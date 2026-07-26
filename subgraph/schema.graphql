@@ -1,0 +1,131 @@
+# Conviction Market Subgraph Schema
+# Updated for simplified flow (no challenge mechanism)
+
+type Bounty @entity(immutable: false) {
+  id: ID! # bountyId
+  bountyId: BigInt!
+  sponsor: Bytes! # address
+  adapter: Bytes! # address
+  conditionId: Bytes! # bytes32
+  desiredOutcome: BigInt!
+  bountyAmount: BigInt!
+  minStakeRequired: BigInt!
+  createdAt: BigInt!
+  expiresAt: BigInt!
+  status: BountyStatus!
+  bountyType: BountyType!
+
+  # Expressor info (after acceptance)
+  expressor: Bytes # address
+  holderAddress: Bytes # address
+  acceptedAt: BigInt
+  claimableAfter: BigInt # timestamp when claim becomes available (holding period)
+  priorBalance: BigInt # CTF balance at acceptance (for anti-gaming)
+
+  # UMA integration
+  umaBonus: BigInt
+  requiresUmaStaker: Boolean!
+  umaBonusClaimed: Boolean!
+
+  # Completion info
+  completedAt: BigInt
+  payout: BigInt
+  fee: BigInt
+
+  # Transaction info
+  creationTx: Bytes!
+  creationBlock: BigInt!
+
+  # Relations
+  sponsorUser: User!
+  expressorUser: User
+}
+
+enum BountyStatus {
+  OPEN
+  ACCEPTED  # Renamed from CLAIMED - expressor committed, awaiting claim after holding period
+  COMPLETED
+  EXPIRED
+  CANCELLED
+}
+
+enum BountyType {
+  NEW_POSITION  # Expressor must acquire new position after acceptance
+  HOLDING       # Expressor just needs to hold minStake at claim time (Votium-like)
+}
+
+type User @entity(immutable: false) {
+  id: ID! # address
+  address: Bytes!
+
+  # Statistics
+  totalBountiesSponsored: BigInt!
+  totalBountiesExpressed: BigInt!
+  totalAmountSponsored: BigInt!
+  totalAmountEarned: BigInt!
+  totalAmountRefunded: BigInt!
+
+  # Relations
+  bountiesSponsored: [Bounty!]! @derivedFrom(field: "sponsorUser")
+  bountiesExpressed: [Bounty!]! @derivedFrom(field: "expressorUser")
+}
+
+type ProtocolStats @entity(immutable: false) {
+  id: ID! # "protocol"
+  totalBounties: BigInt!
+  totalBountiesCompleted: BigInt!
+  totalBountiesCancelled: BigInt!
+  totalBountiesExpired: BigInt!
+  totalVolume: BigInt!
+  totalFees: BigInt!
+  totalPayouts: BigInt!
+  uniqueSponsors: BigInt!
+  uniqueExpressors: BigInt!
+}
+
+type DailyStats @entity(immutable: false) {
+  id: ID! # timestamp/86400
+  date: BigInt!
+  bountiesCreated: BigInt!
+  bountiesCompleted: BigInt!
+  volumeCreated: BigInt!
+  volumeCompleted: BigInt!
+  feesCollected: BigInt!
+  uniqueSponsors: BigInt!
+  uniqueExpressors: BigInt!
+}
+
+# Events for historical tracking
+type BountyCreatedEvent @entity(immutable: true) {
+  id: ID! # txHash-logIndex
+  bountyId: BigInt!
+  sponsor: Bytes!
+  adapter: Bytes!
+  bountyAmount: BigInt!
+  bountyType: BountyType!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}
+
+type BountyAcceptedEvent @entity(immutable: true) {
+  id: ID!
+  bountyId: BigInt!
+  expressor: Bytes!
+  acceptedAt: BigInt!
+  priorBalance: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}
+
+type BountyCompletedEvent @entity(immutable: true) {
+  id: ID!
+  bountyId: BigInt!
+  expressor: Bytes!
+  payout: BigInt!
+  fee: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}

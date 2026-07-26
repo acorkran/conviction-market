@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@elata-biosciences/agentforge": "^0.1.0",
+    "ethers": "^6.16.0"
+  }
+}

@@ -1,0 +1,63 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+out/
+build/
+dist/
+
+# Foundry
+contracts/cache/
+contracts/out/
+contracts/lib/
+broadcast/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+coverage.json
+
+# TypeScript
+*.tsbuildinfo
+
+# Next.js
+.next/
+
+# Misc
+*.pem
+
+# Temp status files
+current_status.md
+
+# Subgraph data
+subgraph/data/
+
+# Lock files (optional, but keeping for reproducibility)
+# package-lock.json
+# frontend/package-lock.json
+
+# Foundry lock
+contracts/foundry.lock

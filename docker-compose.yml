@@ -1,0 +1,62 @@
+services:
+  # Verum Frontend (Next.js)
+  verum-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=${NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID}
+    container_name: verum-frontend
+    restart: unless-stopped
+    ports:
+      - "7100:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=${NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID}
+    networks:
+      - verum-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - "com.verum.service=frontend"
+      - "com.verum.description=Verum web frontend"
+
+  # Verum Telegram Bot
+  verum-telegram-bot:
+    build:
+      context: ./bot-telegram
+      dockerfile: Dockerfile
+    container_name: verum-telegram-bot
+    restart: unless-stopped
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    environment:
+      - NODE_ENV=production
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - RPC_URL=${RPC_URL:-https://rpc-amoy.polygon.technology}
+      - CONTRACT_ADDRESS=${CONTRACT_ADDRESS:-0x2Eec6C230420Db93e0843Be603b5EbcB89F261d9}
+      - VERUM_BASE_URL=${VERUM_BASE_URL:-https://app.verum.cx}
+      - ENABLE_FAQ_BOT=${ENABLE_FAQ_BOT:-true}
+      - ENABLE_EVENT_WATCHING=${ENABLE_EVENT_WATCHING:-false}
+    networks:
+      - verum-network
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "node dist/index.js"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    labels:
+      - "com.verum.service=telegram-bot"
+      - "com.verum.description=Verum Telegram FAQ and notification bot"
+
+networks:
+  verum-network:
+    driver: bridge
+    name: verum-network

@@ -1,0 +1,22 @@
+{
+  "name": "conviction-market-scripts",
+  "version": "1.0.0",
+  "description": "TypeScript scripts for Conviction Market contract operations",
+  "type": "module",
+  "scripts": {
+    "sync": "tsx sync-markets.ts",
+    "sync:dry": "tsx sync-markets.ts --dry-run",
+    "sync:execute": "tsx sync-markets.ts --execute"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

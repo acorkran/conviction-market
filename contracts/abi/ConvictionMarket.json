@@ -1,0 +1,268 @@
+{
+  "abi": [
+    {
+      "inputs": [
+        {"internalType": "address", "name": "_escrowToken", "type": "address"},
+        {"internalType": "address", "name": "_feeCollector", "type": "address"}
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {"inputs": [], "name": "AdapterNotEnabled", "type": "error"},
+    {"inputs": [], "name": "AlreadyAccepted", "type": "error"},
+    {"inputs": [], "name": "AlreadyChallenged", "type": "error"},
+    {"inputs": [], "name": "BountyExpiredError", "type": "error"},
+    {"inputs": [], "name": "BountyNotOpen", "type": "error"},
+    {"inputs": [], "name": "ChallengePeriodActive", "type": "error"},
+    {"inputs": [], "name": "ChallengePeriodEnded", "type": "error"},
+    {"inputs": [], "name": "InvalidBountyAmount", "type": "error"},
+    {"inputs": [], "name": "InvalidExpiry", "type": "error"},
+    {"inputs": [], "name": "NotExpressor", "type": "error"},
+    {"inputs": [], "name": "NotSponsor", "type": "error"},
+    {"inputs": [], "name": "NotYetExpired", "type": "error"},
+    {"inputs": [], "name": "PositionNotVerified", "type": "error"},
+    {"inputs": [], "name": "ProofAlreadySubmitted", "type": "error"},
+    {"inputs": [], "name": "ProofDeadlinePassed", "type": "error"},
+    {"inputs": [], "name": "StakeTooLow", "type": "error"},
+    {"inputs": [], "name": "ZeroAddress", "type": "error"},
+    {
+      "anonymous": false,
+      "inputs": [
+        {"indexed": true, "internalType": "address", "name": "adapter", "type": "address"},
+        {"indexed": false, "internalType": "bool", "name": "enabled", "type": "bool"}
+      ],
+      "name": "AdapterEnabled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {"indexed": true, "internalType": "uint256", "name": "bountyId", "type": "uint256"},
+        {"indexed": true, "internalType": "address", "name": "expressor", "type": "address"},
+        {"indexed": false, "internalType": "uint64", "name": "acceptedAt", "type": "uint64"}
+      ],
+      "name": "BountyAccepted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [{"indexed": true, "internalType": "uint256", "name": "bountyId", "type": "uint256"}],
+      "name": "BountyCancelled",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {"indexed": true, "internalType": "uint256", "name": "bountyId", "type": "uint256"},
+        {"indexed": true, "internalType": "address", "name": "expressor", "type": "address"},
+        {"indexed": false, "internalType": "uint256", "name": "payout", "type": "uint256"},
+        {"indexed": false, "internalType": "uint256", "name": "fee", "type": "uint256"}
+      ],
+      "name": "BountyCompleted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {"indexed": true, "internalType": "uint256", "name": "bountyId", "type": "uint256"},
+        {"indexed": true, "internalType": "address", "name": "sponsor", "type": "address"},
+        {"indexed": false, "internalType": "address", "name": "adapter", "type": "address"},
+        {"indexed": false, "internalType": "bytes32", "name": "conditionId", "type": "bytes32"},
+        {"indexed": false, "internalType": "bool", "name": "desiredPosition", "type": "bool"},
+        {"indexed": false, "internalType": "uint256", "name": "bountyAmount", "type": "uint256"},
+        {"indexed": false, "internalType": "uint256", "name": "minStake", "type": "uint256"},
+        {"indexed": false, "internalType": "uint64", "name": "expiresAt", "type": "uint64"}
+      ],
+      "name": "BountyCreated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [{"indexed": true, "internalType": "uint256", "name": "bountyId", "type": "uint256"}],
+      "name": "BountyExpired",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {"indexed": true, "internalType": "uint256", "name": "bountyId", "type": "uint256"},
+        {"indexed": true, "internalType": "address", "name": "challenger", "type": "address"}
+      ],
+      "name": "ProofChallenged",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {"indexed": true, "internalType": "uint256", "name": "bountyId", "type": "uint256"},
+        {"indexed": true, "internalType": "address", "name": "expressor", "type": "address"},
+        {"indexed": false, "internalType": "uint64", "name": "submittedAt", "type": "uint64"}
+      ],
+      "name": "ProofSubmitted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {"indexed": false, "internalType": "uint256", "name": "oldFee", "type": "uint256"},
+        {"indexed": false, "internalType": "uint256", "name": "newFee", "type": "uint256"}
+      ],
+      "name": "ProtocolFeeUpdated",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "CHALLENGE_BOND",
+      "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "CHALLENGE_PERIOD",
+      "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MIN_BOUNTY",
+      "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "uint256", "name": "_bountyId", "type": "uint256"}],
+      "name": "acceptBounty",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "uint256", "name": "_bountyAmount", "type": "uint256"}],
+      "name": "calculatePayout",
+      "outputs": [
+        {"internalType": "uint256", "name": "payout", "type": "uint256"},
+        {"internalType": "uint256", "name": "fee", "type": "uint256"}
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "uint256", "name": "_bountyId", "type": "uint256"}],
+      "name": "cancelBounty",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "uint256", "name": "_bountyId", "type": "uint256"}],
+      "name": "challengeProof",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "uint256", "name": "_bountyId", "type": "uint256"}],
+      "name": "claimBounty",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {"internalType": "address", "name": "_adapter", "type": "address"},
+        {"internalType": "bytes32", "name": "_conditionId", "type": "bytes32"},
+        {"internalType": "bool", "name": "_desiredPosition", "type": "bool"},
+        {"internalType": "uint256", "name": "_bountyAmount", "type": "uint256"},
+        {"internalType": "uint256", "name": "_minStakeRequired", "type": "uint256"},
+        {"internalType": "uint64", "name": "_expiresAt", "type": "uint64"},
+        {"internalType": "uint64", "name": "_proofDeadline", "type": "uint64"}
+      ],
+      "name": "createBounty",
+      "outputs": [{"internalType": "uint256", "name": "bountyId", "type": "uint256"}],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "uint256", "name": "_bountyId", "type": "uint256"}],
+      "name": "expireBounty",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "uint256", "name": "_bountyId", "type": "uint256"}],
+      "name": "getBounty",
+      "outputs": [{"components": [], "internalType": "struct ConvictionMarket.Bounty", "name": "", "type": "tuple"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "address", "name": "_expressor", "type": "address"}],
+      "name": "getExpressorBounties",
+      "outputs": [{"internalType": "uint256[]", "name": "", "type": "uint256[]"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "uint256", "name": "_bountyId", "type": "uint256"}],
+      "name": "getProof",
+      "outputs": [{"components": [], "internalType": "struct ConvictionMarket.PositionProof", "name": "", "type": "tuple"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "address", "name": "_sponsor", "type": "address"}],
+      "name": "getSponsorBounties",
+      "outputs": [{"internalType": "uint256[]", "name": "", "type": "uint256[]"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "nextBountyId",
+      "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "protocolFeeBps",
+      "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {"internalType": "address", "name": "_adapter", "type": "address"},
+        {"internalType": "bool", "name": "_enabled", "type": "bool"}
+      ],
+      "name": "setAdapterEnabled",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "address", "name": "_newCollector", "type": "address"}],
+      "name": "setFeeCollector",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "uint256", "name": "_newFeeBps", "type": "uint256"}],
+      "name": "setProtocolFee",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [{"internalType": "uint256", "name": "_bountyId", "type": "uint256"}],
+      "name": "submitProof",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ]
+}

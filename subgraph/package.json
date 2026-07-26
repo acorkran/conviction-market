@@ -1,0 +1,26 @@
+{
+  "name": "conviction-market-subgraph",
+  "version": "0.1.0",
+  "description": "The Graph subgraph for Conviction Market protocol",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy": "graph deploy --node https://api.studio.thegraph.com/deploy/ conviction-market-amoy",
+    "create-local": "graph create --node http://localhost:8020/ conviction-market",
+    "remove-local": "graph remove --node http://localhost:8020/ conviction-market",
+    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 conviction-market"
+  },
+  "devDependencies": {
+    "@graphprotocol/graph-cli": "^0.98.1",
+    "@graphprotocol/graph-ts": "^0.38.2"
+  },
+  "overrides": {
+    "axios": "^1.7.9",
+    "semver": "^7.6.0",
+    "cross-spawn": "^7.0.6",
+    "ejs": "^3.1.10",
+    "js-yaml": "^4.1.1",
+    "undici": "^7.19.0",
+    "glob": "^11.0.4"
+  }
+}
