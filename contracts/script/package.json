@@ -9,7 +9,7 @@
     "sync:execute": "tsx sync-markets.ts --execute"
   },
   "dependencies": {
-    "viem": "^2.21.0"
+    "viem": "^2.55.8"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
